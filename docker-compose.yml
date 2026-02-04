@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: field-sales-livekit
+    command: --dev --node-ip=127.0.0.1
+    ports:
+      - "7880:7880"
+    environment:
+      - LIVEKIT_KEYS=devkey:secret
+    networks:
+      - field-sales-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: field-sales-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - field-sales-network
+
+networks:
+  field-sales-network:
+    driver: bridge
